@@ -102,6 +102,8 @@ struct EngineOptions {
   // Host memory the process takes besides, which kv_ram's auto leaves aside.  (The server's store of parked
   // conversations, is not: it takes what the sessions' K/V leave, Scheduler.)
   uint64_t host_reserved = 0;
+  int gpu_experts = -1;  // resident routed experts per layer (-1: elastic placement)
+  int gpu_layers = -1;   // resident target layers (-1: elastic placement)
   // Drafts verified per round: -1 = chosen each round by the speculation
   // controller from the measured cost of each width and the acceptance seen
   // so far; >= 0 pins the width (tests, benchmarks; the drafter is still
